@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanRun - Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="assets/logo.svg" alt="CleanRun Logo">
+            <h2>CleanRun</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Run</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner">
+            <h1>Runner Profile</h1>
+            <p>Lin Wei &middot; Personal Running Summary</p>
+        </section>
+
+        <section class="container">
+            <h2 class="title">Running Stats</h2>
+            <div class="cards">
+                <div class="stat-card">
+                    <h3 id="stat-total-km">0.0 km</h3>
+                    <p>Cumulative Distance</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-total-runs">0</h3>
+                    <p>Total Runs</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-best-km">0.0 km</h3>
+                    <p>Best Distance</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="stat-best-pace">0'00"/km</h3>
+                    <p>Best Pace</p>
+                </div>
+            </div>
+
+            <p class="center">
+                <a href="history.html" class="btn">View All Run Records</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>CleanRun</p>
+        <p>&copy; 2026 CleanRun. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

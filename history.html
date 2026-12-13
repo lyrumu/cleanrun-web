@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanRun - History</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="assets/logo.svg" alt="CleanRun Logo">
+            <h2>CleanRun</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Run</a></li>
+                <li><a href="history.html" class="active">History</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner">
+            <h1>Run History</h1>
+            <p>All completed runs are saved here automatically after you finish.</p>
+        </section>
+
+        <section class="container">
+            <div class="filter-bar">
+                <button type="button" id="filter-all" class="btn">All Runs</button>
+                <button type="button" id="filter-short" class="btn btn-light">Short (&le; 3.0 km)</button>
+                <button type="button" id="filter-long" class="btn btn-light">Longer (&gt; 3.0 km)</button>
+            </div>
+            <p id="history-msg" class="center status-text">Showing all runs.</p>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Distance</th>
+                            <th>Duration</th>
+                            <th>Avg Pace</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>CleanRun</p>
+        <p>&copy; 2026 CleanRun. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
