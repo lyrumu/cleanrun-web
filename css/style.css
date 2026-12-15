@@ -1,261 +1,133 @@
-* {
-    box-sizing: border-box; /* 宽高包含内边距和边框 */
-}
+* { box-sizing: border-box; } /* 宽高包含内边距和边框 */
 
 body {
-    margin: 0; /* 去掉浏览器默认外边距 */
-    font-family: Arial, "Microsoft YaHei", sans-serif; /* 默认字体 */
-    min-height: 100vh; /* 至少占满整个屏幕高度 */
-    display: flex; /* 开启弹性布局 */
+    margin: 0; /* 去掉默认外边距 */
+    min-height: 100vh; /* 占满屏幕高度 */
+    display: flex; /* 弹性布局 */
     flex-direction: column; /* 顶栏、主体、页脚上下排 */
 }
 
 main {
-    flex: 1; /* 占满剩余高度，把页脚顶到底部 */
-    display: flex; /* 开启弹性布局 */
-    flex-direction: column; /* 让首页地图能撑满 */
+    flex: 1; /* 撑满剩余高度，页脚贴底 */
+    display: flex; /* 让首页地图能占满高度 */
+    flex-direction: column;
 }
 
-h1, h2, h3 {
-    margin: 0 0 10px 0; /* 标题底部留 10px 间距 */
-}
-
-.title, .center {
-    text-align: center; /* 文字居中 */
-}
+.title, .center { text-align: center; } /* 居中对齐 */
 
 .container {
-    max-width: 1000px; /* 内容区最大宽度 */
-    width: 100%; /* 撑满到最大宽度 */
+    max-width: 1000px; /* 最大宽度 */
+    width: 100%; /* 窄屏撑满 */
     margin: auto; /* 水平居中 */
-    padding: 25px 20px; /* 四周留白 */
+    padding: 20px; /* 四周留白 */
 }
 
-/* 顶部导航栏 */
+/* 顶部导航 */
 header {
-    display: flex; /* 品牌和导航横排 */
-    justify-content: space-between; /* 左右两端对齐 */
+    display: flex; /* 左右排列 */
+    justify-content: space-between; /* 两端对齐 */
     align-items: center; /* 垂直居中 */
-    background-color: #111827; /* 深色背景 */
-    color: white; /* 白色文字 */
-    padding: 12px 20px; /* 内边距 */
+    background: #111827; /* 深色底 */
+    color: white; /* 白字 */
+    padding: 12px 20px;
 }
 
-.brand {
-    display: flex; /* Logo 和文字横排 */
-    align-items: center; /* 垂直居中 */
-    gap: 10px; /* Logo 与文字间距 */
-}
-
-.brand img {
-    width: 34px; /* Logo 大小 */
-}
-
-header h2 {
-    margin: 0; /* 去掉标题下边距 */
-}
+.brand { display: flex; align-items: center; gap: 10px; } /* Logo 和标题横排 */
+.brand img { width: 32px; } /* 限制 Logo 大小 */
+header h2 { margin: 0; } /* 防止撑高导航栏 */
 
 header ul {
-    display: flex; /* 导航链接横排 */
-    gap: 10px; /* 链接间距 */
-    list-style: none; /* 去掉列表圆点 */
-    margin: 0; /* 去掉默认外边距 */
-    padding: 0; /* 去掉默认内边距 */
+    display: flex; /* 导航项横排 */
+    gap: 10px;
+    list-style: none; /* 去掉小圆点 */
+    margin: 0;
+    padding: 0;
 }
 
 header ul a {
-    color: white; /* 链接白色 */
+    color: white;
     text-decoration: none; /* 去掉下划线 */
-    padding: 8px 14px; /* 点击区域 */
+    padding: 6px 12px;
 }
 
-header ul a:hover,
 header ul a.active {
-    color: #111827; /* 当前页/悬停深色字 */
-    background-color: white; /* 白底高亮 */
-    border-radius: 20px; /* 圆角胶囊 */
+    color: #111827; /* 当前页高亮 */
+    background: white;
 }
 
 /* 首页天气条与全屏地图 */
-.weather-bar {
-    background-color: #e6f4f1; /* 浅青色背景 */
-    padding: 12px 20px; /* 内边距 */
-}
-
-.weather-inner {
-    display: flex; /* 天气项横排 */
-    justify-content: center; /* 居中 */
-    flex-wrap: wrap; /* 窄屏换行 */
-    gap: 24px; /* 各项间距 */
-}
+.weather-bar { background: #e6f4f1; padding: 10px; } /* 浅青色天气条 */
+.weather-inner { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
 
 .run-stage {
-    flex: 1; /* 地图占满首页剩余高度 */
-    background-image: url("../assets/map.jpg"); /* 地图背景图 */
-    background-size: cover; /* 铺满且不变形 */
-    background-position: center; /* 居中显示 */
-    display: flex; /* 居中内部面板 */
-    justify-content: center; /* 水平居中 */
-    align-items: center; /* 垂直居中 */
+    flex: 1; /* 占满剩余全屏 */
+    background: url("../assets/map.jpg") center / cover; /* 地图居中铺满 */
+    display: flex;
+    justify-content: center; /* 卡片水平居中 */
+    align-items: center; /* 卡片垂直居中 */
 }
 
 .run-panel {
-    background-color: rgba(255, 255, 255, 0.92); /* 半透明白卡片 */
-    border-radius: 16px; /* 圆角 */
-    max-width: 480px; /* 卡片最大宽度 */
-    width: 90%; /* 手机端留一点边距 */
-    padding: 25px 20px; /* 内部留白 */
-    text-align: center; /* 内容居中 */
+    background: rgba(255, 255, 255, 0.9); /* 半透明白底卡片 */
+    max-width: 460px;
+    width: 90%;
+    padding: 24px;
+    text-align: center;
 }
 
-.metric strong {
-    display: block; /* 计时数字独占一行 */
-    font-size: 28px; /* 放大数字 */
-}
+.metric strong { display: block; font-size: 28px; } /* 放大计时数字并独占一行 */
 
 .start-circle {
-    width: 130px; /* 圆形按钮宽 */
-    height: 130px; /* 圆形按钮高 */
-    margin: 16px 0; /* 上下间距 */
+    width: 130px; /* 圆形按钮尺寸 */
+    height: 130px;
+    margin: 16px 0;
     border-radius: 50%; /* 变成正圆 */
-    border: none; /* 去掉默认边框 */
-    background-color: #0d9488; /* 青绿色 */
-    color: white; /* 白字 */
-    font-size: 20px; /* 字号 */
-    font-weight: bold; /* 加粗 */
+    border: none;
+    background: #0d9488; /* 青绿色 */
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
 }
 
-.start-circle.running {
-    background-color: #dc2626; /* 跑步中变红 */
-}
+.start-circle.running { background: #dc2626; } /* 跑步中变红 */
 
-/* 子页横幅与按钮 */
-.banner {
-    background-color: #1f2937; /* 深色横幅背景 */
-    color: white; /* 白字 */
-    text-align: center; /* 居中 */
-    padding: 28px 20px; /* 留白 */
-}
+/* 横幅、按钮与提示 */
+.banner { background: #1f2937; color: white; text-align: center; padding: 24px; }
 
 .btn {
-    display: inline-block; /* 允许设置内边距 */
-    background-color: #0d9488; /* 青绿色按钮 */
-    color: white; /* 白字 */
-    text-decoration: none; /* 去掉链接下划线 */
-    border: none; /* 去掉默认边框 */
-    padding: 10px 20px; /* 按钮内边距 */
-    border-radius: 8px; /* 圆角 */
+    display: inline-block;
+    background: #0d9488;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 10px 20px;
 }
 
-.btn-light {
-    background-color: white; /* 白底次按钮 */
-    color: #111827; /* 深色字 */
-    border: 1px solid #ccc; /* 灰边框 */
-}
+.btn-light { background: white; color: #111827; border: 1px solid #ccc; }
+.status-text { color: #0f766e; } /* 正常绿字 */
+.error-text { color: #dc2626; } /* 错误红字 */
 
-.status-text {
-    color: #0f766e; /* 正常提示绿字 */
-    font-weight: bold; /* 加粗 */
-}
+/* 个人页卡片 */
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 20px; }
+.stat-card { width: 210px; padding: 16px; border: 1px solid #ddd; text-align: center; }
 
-.error-text {
-    color: #dc2626; /* 错误提示红字 */
-    font-weight: bold; /* 加粗 */
-}
-
-/* 个人页统计卡片 */
-.cards {
-    display: flex; /* 卡片横排 */
-    flex-wrap: wrap; /* 自动换行 */
-    justify-content: center; /* 居中 */
-    gap: 20px; /* 卡片间距 */
-    margin-bottom: 20px; /* 下方留白 */
-}
-
-.stat-card {
-    width: 210px; /* 单卡宽度 */
-    padding: 18px 14px; /* 内边距 */
-    border: 1px solid #ddd; /* 边框 */
-    border-radius: 12px; /* 圆角 */
-    text-align: center; /* 居中 */
-}
-
-/* 历史记录表格 */
-.table-box {
-    overflow-x: auto; /* 窄屏表格可左右滚动 */
-}
-
-table {
-    width: 100%; /* 表格撑满宽度 */
-    border-collapse: collapse; /* 合并双边框 */
-}
-
-th, td {
-    padding: 10px; /* 单元格留白 */
-    text-align: left; /* 左对齐 */
-    border-bottom: 1px solid #ddd; /* 每行底线 */
-}
-
-thead th {
-    background-color: #111827; /* 表头深底 */
-    color: white; /* 表头白字 */
-}
+/* 历史表格 */
+.table-box { overflow-x: auto; } /* 窄屏横向滚动 */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+thead th { background: #111827; color: white; }
 
 /* 反馈表单 */
-form {
-    max-width: 600px; /* 表单最大宽度 */
-    margin: auto; /* 水平居中 */
-    padding: 20px; /* 内部留白 */
-    border: 2px solid #333; /* 边框 */
-    border-radius: 16px; /* 圆角 */
-}
+form { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #333; }
+label { display: block; margin-top: 10px; } /* 标签独占一行 */
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { width: 100%; padding: 8px; margin: 6px 0; }
+.option { display: flex; align-items: center; gap: 8px; } /* 单选框与文字横排 */
+.option label { margin: 0; }
 
-label {
-    display: block; /* 标签独占一行 */
-    font-weight: bold; /* 加粗 */
-    margin-top: 10px; /* 上方间距 */
-}
+/* 页脚与手机响应式 */
+footer { background: #111827; color: white; text-align: center; padding: 16px; }
 
-input:not([type="radio"]):not([type="checkbox"]),
-select,
-textarea {
-    width: 100%; /* 输入框撑满 */
-    margin: 6px 0; /* 上下间距 */
-    padding: 8px; /* 内部留白 */
-}
-
-.option {
-    display: flex; /* 单选框和文字横排 */
-    align-items: center; /* 垂直居中 */
-    gap: 8px; /* 间距 */
-    margin: 6px 0; /* 上下间距 */
-}
-
-.option label {
-    margin: 0; /* 去掉多余上边距 */
-}
-
-/* 页脚 */
-footer {
-    background-color: #111827; /* 深色背景 */
-    color: white; /* 白字 */
-    text-align: center; /* 居中 */
-    padding: 20px; /* 留白 */
-}
-
-/* 手机端响应式 */
 @media (max-width: 768px) {
-    header {
-        flex-direction: column; /* 窄屏导航竖排 */
-        gap: 10px; /* 间距 */
-    }
-
-    header ul {
-        flex-wrap: wrap; /* 菜单换行 */
-        justify-content: center; /* 居中 */
-    }
-
-    .stat-card {
-        width: 100%; /* 手机端卡片占满一行 */
-    }
+    header { flex-direction: column; gap: 10px; } /* 手机端顶栏竖排 */
+    .stat-card { width: 100%; } /* 手机端卡片占满一行 */
 }
