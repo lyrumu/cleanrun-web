@@ -150,7 +150,7 @@ header ul a.active {
 .btn-light { background-color: white; color: #111827; border: 1px solid #ccc; }
 .btn-light:hover { background-color: #e5e7eb; }
 
-.btn-group, .filter-bar {
+.btn-group {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;

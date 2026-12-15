@@ -65,30 +65,18 @@ if (startBtn) {
     });
 }
 
-// 2. 历史记录页：显示表格 + 筛选
+// 2. 历史记录页：直接显示所有记录
 var historyBody = document.getElementById("history-body");
 if (historyBody) {
-    function showHistory(mode) {
-        var runs = getRuns();
-        var html = "";
-        var count = 0;
-        for (var i = 0; i < runs.length; i++) {
-            var r = runs[i];
-            var d = Number(r.distance);
-            if (mode === "short" && (isNaN(d) || d > 3.0)) continue;
-            if (mode === "long" && (isNaN(d) || d <= 3.0)) continue;
-            var distText = isNaN(d) ? "-" : d.toFixed(1) + " km";
-            html += "<tr><td>" + r.date + "</td><td>" + distText + "</td><td>" + r.duration + "</td><td>" + r.pace + "</td></tr>";
-            count++;
-        }
-        historyBody.innerHTML = html;
-        document.getElementById("history-msg").textContent = "Showing " + count + " run(s).";
+    var runs = getRuns();
+    var html = "";
+    for (var i = 0; i < runs.length; i++) {
+        var r = runs[i];
+        var d = Number(r.distance);
+        var distText = isNaN(d) ? "-" : d.toFixed(1) + " km";
+        html += "<tr><td>" + r.date + "</td><td>" + distText + "</td><td>" + r.duration + "</td><td>" + r.pace + "</td></tr>";
     }
-
-    document.getElementById("filter-all").addEventListener("click", function () { showHistory("all"); });
-    document.getElementById("filter-short").addEventListener("click", function () { showHistory("short"); });
-    document.getElementById("filter-long").addEventListener("click", function () { showHistory("long"); });
-    showHistory("all");
+    historyBody.innerHTML = html;
 }
 
 // 3. 个人页：自动统计数据
