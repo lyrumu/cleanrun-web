@@ -1,6 +1,4 @@
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -18,17 +16,12 @@ main {
     flex-direction: column;
 }
 
-h1, h2, h3 {
-    margin: 0 0 10px 0;
-}
+h1, h2, h3 { margin: 0 0 10px 0; }
+.title, .center { text-align: center; }
 
-.title, .center {
-    text-align: center;
-}
-
-/* 居中版心容器 */
 .container {
     max-width: 1000px;
+    width: 100%;
     margin: auto;
     padding: 25px 20px;
 }
@@ -43,21 +36,9 @@ header {
     padding: 12px 20px;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.brand img {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-}
-
-header h2 {
-    margin: 0;
-}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 34px; height: 34px; }
+header h2 { margin: 0; }
 
 header ul {
     display: flex;
@@ -81,7 +62,7 @@ header ul a.active {
     border-radius: 20px;
 }
 
-/* 首页顶部天气/湿度/空气质量状态栏 */
+/* 首页天气条与全屏地图 */
 .weather-bar {
     background-color: #e6f4f1;
     border-bottom: 1px solid #cbd5e1;
@@ -89,24 +70,19 @@ header ul a.active {
 }
 
 .weather-inner {
-    max-width: 1000px;
-    margin: auto;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 24px;
-    font-size: 15px;
-    color: #0f172a;
 }
 
-/* 首页全屏地图背景与开跑主界面 */
 .run-stage {
     flex: 1;
     background-color: #e5e7eb;
     background-image: url("../assets/map.jpg");
     background-size: cover;
     background-position: center;
-    padding: 45px 20px;
+    padding: 40px 20px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -116,41 +92,26 @@ header ul a.active {
     background-color: rgba(255, 255, 255, 0.92);
     border: 1px solid #cbd5e1;
     border-radius: 16px;
-    max-width: 520px;
+    max-width: 480px;
     width: 100%;
-    padding: 28px 24px;
+    padding: 25px 20px;
     text-align: center;
 }
 
 .run-metrics {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 20px 0;
-    padding: 14px;
+    margin: 16px 0;
+    padding: 12px;
     background-color: #f1f5f9;
     border-radius: 10px;
 }
 
-.metric strong {
-    display: block;
-    font-size: 22px;
-    color: #111827;
-}
-
-.metric span {
-    font-size: 13px;
-    color: #555;
-}
-
-.start-area {
-    margin: 22px 0 14px 0;
-}
+.metric strong { display: block; font-size: 26px; }
+.metric span { font-size: 13px; color: #555; }
 
 .start-circle {
     width: 130px;
     height: 130px;
+    margin: 16px 0;
     border-radius: 50%;
     border: none;
     background-color: #0d9488;
@@ -160,27 +121,18 @@ header ul a.active {
     cursor: pointer;
 }
 
-.start-circle:hover {
-    background-color: #0f766e;
-}
+.start-circle:hover { background-color: #0f766e; }
+.start-circle.running { background-color: #dc2626; }
+.start-circle.running:hover { background-color: #b91c1c; }
 
-.start-circle.running {
-    background-color: #dc2626;
-}
-
-.start-circle.running:hover {
-    background-color: #b91c1c;
-}
-
-/* 子页标题横幅 */
+/* 子页横幅与按钮 */
 .banner {
     background-color: #1f2937;
     color: white;
     text-align: center;
-    padding: 30px 20px;
+    padding: 28px 20px;
 }
 
-/* 通用按钮 */
 .btn {
     display: inline-block;
     background-color: #0d9488;
@@ -189,27 +141,16 @@ header ul a.active {
     border: none;
     padding: 10px 20px;
     border-radius: 8px;
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: 15px;
     cursor: pointer;
 }
 
-.btn:hover {
-    background-color: #0f766e;
-}
+.btn:hover { background-color: #0f766e; }
+.btn-light { background-color: white; color: #111827; border: 1px solid #ccc; }
+.btn-light:hover { background-color: #e5e7eb; }
 
-.btn-light {
-    background-color: white;
-    color: #111827;
-    border: 1px solid #ccc;
-}
-
-.btn-light:hover {
-    background-color: #e5e7eb;
-}
-
-.btn-group,
-.filter-bar {
+.btn-group, .filter-bar {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -217,17 +158,8 @@ header ul a.active {
     margin-bottom: 12px;
 }
 
-.status-text {
-    margin-top: 12px;
-    color: #0f766e;
-    font-weight: bold;
-}
-
-.error-text {
-    margin-top: 12px;
-    color: #dc2626;
-    font-weight: bold;
-}
+.status-text { margin-top: 12px; color: #0f766e; font-weight: bold; }
+.error-text { margin-top: 12px; color: #dc2626; font-weight: bold; }
 
 /* 个人页统计卡片 */
 .cards {
@@ -247,42 +179,16 @@ header ul a.active {
     text-align: center;
 }
 
-.stat-card h3 {
-    font-size: 24px;
-    color: #0f766e;
-}
+.stat-card h3 { font-size: 24px; color: #0f766e; }
 
 /* 历史记录表格 */
-.table-box {
-    overflow-x: auto;
-}
+.table-box { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background-color: white; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+thead th { background-color: #111827; color: white; }
+tbody tr:nth-child(even) { background-color: #f2f2f2; }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: white;
-}
-
-th, td {
-    padding: 10px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-
-thead th {
-    background-color: #111827;
-    color: white;
-}
-
-tbody tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-tbody tr:hover {
-    background-color: #e6e6e6;
-}
-
-/* 表单样式 */
+/* 反馈表单 */
 form {
     max-width: 600px;
     margin: auto;
@@ -292,11 +198,7 @@ form {
     border-radius: 16px;
 }
 
-label {
-    display: block;
-    font-weight: bold;
-    margin-top: 10px;
-}
+label { display: block; font-weight: bold; margin-top: 10px; }
 
 input:not([type="radio"]):not([type="checkbox"]),
 select,
@@ -309,30 +211,10 @@ textarea {
     font-family: inherit;
 }
 
-fieldset {
-    border: 1px solid #bbb;
-    border-radius: 12px;
-    margin-top: 15px;
-    padding: 12px;
-}
-
-legend {
-    font-size: 16px;
-    font-weight: bold;
-    color: #0f766e;
-}
-
-.option {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 6px 0;
-}
-
-.option label {
-    margin: 0;
-    font-weight: normal;
-}
+fieldset { border: 1px solid #bbb; border-radius: 12px; margin-top: 15px; padding: 12px; }
+legend { font-weight: bold; color: #0f766e; }
+.option { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.option label { margin: 0; font-weight: normal; }
 
 /* 页脚 */
 footer {
@@ -342,19 +224,9 @@ footer {
     padding: 20px;
 }
 
-/* 移动端响应式布局 */
+/* 手机端响应式 */
 @media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    header ul {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .stat-card {
-        width: 100%;
-    }
+    header { flex-direction: column; gap: 10px; }
+    header ul { flex-wrap: wrap; justify-content: center; }
+    .stat-card { width: 100%; }
 }
